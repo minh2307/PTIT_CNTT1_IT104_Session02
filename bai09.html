@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function displayStudentInfo(student) {
+            let { name, age, list } = student;
+            let avg = list.reduce((sum, score) => sum + score, 0) / values.length;
+            let roundedAvg = Math.round(avg * 100) / 100;
+
+            let classification = '';
+            if (roundedAvg >= 8.5) {
+                classification = "Học sinh giỏi";
+            } else if (roundedAvg >= 7) {
+                classification = "Học sinh khá";
+            } else if (roundedAvg >= 5) {
+                classification = "Học sinh trung bình";
+            } else {
+                classification = "Học sinh yếu";
+            }
+
+            let bestSubject = list[0];
+            let worstSubject = list[0];
+
+            for (let subject of list) {
+                if (subject.score > bestSubject.score) {
+                    bestSubject = subject;
+                }
+                if (subject.score < worstSubject.score) {
+                    worstSubject = subject;
+                }
+            }
+
+            console.log(`${name} is ${age} years old.`);
+            console.log(`Average score: ${roundedAvg} → ${classification}`);
+            console.log(`Best subject: ${bestSubject.subject} (${bestSubject.score})`);
+            console.log(`Weakest subject: ${worstSubject.subject} (${worstSubject.score})`);
+        }
+
+        const student = {
+            name: "Dev",
+            age: 20,
+            list: [
+                { subject: "Math", score: 9 },
+                { subject: "English", score: 7 },
+                { subject: "Physics", score: 6 }
+            ]
+        };
+
+        displayStudentInfo(student);
+    </script>
+</body>
+
+</html>
